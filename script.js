@@ -84,7 +84,7 @@ scrollTopButton.addEventListener("click", () => {
 });
 
 const revealElements = document.querySelectorAll(
-  ".section-heading, .about-grid, .expertise-card, .experience-card, .lendingkart-card, .project-card, .process-list li, .contact-inner"
+  ".section-heading, .about-grid, .expertise-card, .experience-card, .lendingkart-card, .award-card, .education-card, .project-card, .process-list li, .contact-inner"
 );
 const navTargets = [...navLinks.querySelectorAll('a[href^="#"]')]
   .map((link) => document.querySelector(link.getAttribute("href")))

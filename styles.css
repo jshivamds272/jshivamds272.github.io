@@ -126,6 +126,11 @@ button, input { font: inherit; }
 .experience-meta span { color: #51766c; background: #eaf5f1; border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .experience-link { color: #236f61; font-size: 12px; font-weight: 800; white-space: nowrap; }
 .experience-link span { color: var(--accent); margin-left: 5px; }
+.career-roles { display: grid; gap: 10px; margin-top: 16px; }
+.career-role { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-left: 2px solid #b9ddd3; background: rgba(234,245,241,.72); border-radius: 0 8px 8px 0; }
+.career-role h4 { margin: 0; font-family: "Manrope", sans-serif; font-size: 14px; line-height: 1.35; }
+.career-role p { margin: 4px 0 0; font-size: 13px; }
+.role-order { color: var(--accent); font-family: "Manrope", sans-serif; font-size: 10px; font-weight: 800; padding-top: 2px; }
 
 .work-heading { align-items: end; }
 .section-controls { display: grid; justify-items: end; gap: 8px; }
@@ -194,6 +199,34 @@ button, input { font: inherit; }
 .lendingkart-card p { color: var(--muted); line-height: 1.7; margin: 0 0 24px; font-size: 14px; }
 .lendingkart-card .tag-row { margin-top: auto; }
 
+.awards-section { background: #fff; }
+.awards-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start; }
+.award-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 28px; box-shadow: 0 14px 38px rgba(13,36,54,.045); }
+.award-featured { background: linear-gradient(145deg, #fff, #f4faf8); border-color: #cbe3dc; }
+.award-header { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; gap: 14px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.award-medal { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #e5f4ef; color: #167c69; font-size: 18px; }
+.award-name { margin: 0; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 16px; font-weight: 800; }
+.award-company { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.award-header time { color: #51766c; background: #eaf5f1; border-radius: 999px; padding: 7px 10px; font-size: 10px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+.award-summary { margin: 20px 0 16px; color: var(--ink); font-size: 15px; line-height: 1.75; font-weight: 600; }
+.award-details p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.award-list { margin: 16px 0 0; padding-left: 18px; color: var(--muted); }
+.award-list li { padding: 5px 0 5px 4px; font-size: 13px; line-height: 1.65; }
+.award-list li::marker { color: var(--accent); }
+
+.education-section { background: var(--paper); }
+.education-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.education-card { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 24px; align-items: center; min-height: 210px; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.education-card:hover { transform: translateY(-4px); border-color: #badbd3; box-shadow: 0 16px 38px rgba(13,36,54,.07); }
+.university-logo { width: 92px; height: 92px; display: grid; place-content: center; text-align: center; border: 1px solid #b9d8d0; border-radius: 50%; background: radial-gradient(circle, #eef8f5 0 58%, #dceee8 59%); color: #167c69; font-family: "Manrope", sans-serif; }
+.university-logo span { font-size: 24px; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.university-logo small { margin-top: 4px; font-size: 8px; font-weight: 800; letter-spacing: .18em; }
+.education-period { display: inline-block; margin: 0 0 10px; color: #51766c; background: #eaf5f1; border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 800; }
+.education-copy h3 { margin: 0 0 6px; font-family: "Manrope", sans-serif; font-size: 20px; line-height: 1.35; letter-spacing: -.025em; }
+.education-copy > p:not(.education-period) { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.education-copy a { display: inline-flex; gap: 8px; color: #236f61; font-size: 12px; font-weight: 800; }
+.education-copy a span { color: var(--accent); }
+
 .process-section { background: var(--navy); color: white; }
 .process-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:100px; }
 .process-grid h2 { font-size:52px; }
@@ -229,6 +262,8 @@ button, input { font: inherit; }
   .floating-card { display:none; }
   .project-grid { grid-template-columns:1fr; }
   .lendingkart-grid { grid-template-columns:1fr; }
+  .awards-grid { grid-template-columns:1fr; }
+  .education-grid { grid-template-columns:1fr; }
   .project-featured { grid-column:auto; grid-template-columns:44% 56%; min-height:260px; }
   .project-featured .project-art { min-height:260px; }
   .project-featured .project-copy { padding:38px 34px 30px; }
@@ -266,6 +301,11 @@ button, input { font: inherit; }
   .expertise-card { min-height:310px }
   .experience-card { grid-template-columns:48px minmax(0, 1fr); gap:15px; padding:20px; }
   .experience-link { grid-column:2; justify-self:start; }
+  .career-role { grid-template-columns:28px minmax(0,1fr); }
+  .award-header { grid-template-columns:44px minmax(0,1fr); }
+  .award-header time { grid-column:2; justify-self:start; }
+  .education-card { grid-template-columns:72px minmax(0,1fr); gap:16px; padding:22px; }
+  .university-logo { width:72px;height:72px }
   .project-controls { margin-top:24px }
   .project-card,.project-featured { display:block;min-height:0 }
   .project-art,.project-featured .project-art { min-height:240px }
