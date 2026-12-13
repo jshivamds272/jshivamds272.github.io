@@ -120,19 +120,27 @@
               <p class="section-kicker">03 / Experience</p>
               <h2>Experience across data and technology.</h2>
             </div>
-            <p>Building a strong foundation in analytics, machine learning, and real-world product delivery.</p>
+            <div class="section-controls">
+              <p class="experience-intro">Building a strong foundation in analytics, machine learning, and real-world product delivery.</p>
+              <div class="filter-row experience-filters" role="group" aria-label="Filter experience">
+                <button class="filter active" type="button" data-experience-filter="all" aria-pressed="true">All roles</button>
+                <button class="filter" type="button" data-experience-filter="current" aria-pressed="false">Current</button>
+                <button class="filter" type="button" data-experience-filter="internship" aria-pressed="false">Internships</button>
+              </div>
+              <p class="filter-status experience-status" aria-live="polite">Showing 4 roles</p>
+            </div>
           </div>
           <div class="experience-list">
-            <article class="experience-card experience-current">
+            <article class="experience-card experience-current" data-experience-category="current">
               <div class="experience-mark" aria-hidden="true">L</div>
               <div class="experience-details">
-                <div class="experience-meta"><span>Senior Data Scientist</span><span>Current · Full-time</span></div>
+                <div class="experience-meta"><span>Senior Data Scientist</span><span>Current · Full-time</span><span>Fintech</span></div>
                 <h3>Lendingkart</h3>
                 <p>Developing credit-risk models, underwriting features, and customer-resolution strategies for MSME lending.</p>
               </div>
               <a class="experience-link" href="https://www.lendingkart.com/" target="_blank" rel="noreferrer" aria-label="Visit Lendingkart website">Company website <span>↗</span></a>
             </article>
-            <article class="experience-card">
+            <article class="experience-card" data-experience-category="internship">
               <div class="experience-mark" aria-hidden="true">S</div>
               <div class="experience-details">
                 <div class="experience-meta"><span>Data Science Intern</span><span>Technology</span></div>
@@ -140,7 +148,7 @@
               </div>
               <a class="experience-link" href="https://www.srijan.net/" target="_blank" rel="noreferrer" aria-label="Visit Srijan Technologies website">Company website <span>↗</span></a>
             </article>
-            <article class="experience-card">
+            <article class="experience-card" data-experience-category="internship">
               <div class="experience-mark" aria-hidden="true">W</div>
               <div class="experience-details">
                 <div class="experience-meta"><span>Data Science Intern</span><span>Technology</span></div>
@@ -148,7 +156,7 @@
               </div>
               <a class="experience-link" href="https://www.wisteli.com/" target="_blank" rel="noreferrer" aria-label="Visit Wisteli Informatics website">Company website <span>↗</span></a>
             </article>
-            <article class="experience-card">
+            <article class="experience-card" data-experience-category="internship">
               <div class="experience-mark" aria-hidden="true">C</div>
               <div class="experience-details">
                 <div class="experience-meta"><span>Data Science Intern</span><span>Technology</span></div>
@@ -205,11 +213,14 @@
               <p class="section-kicker">05 / Independent projects</p>
               <h2>Explorations and open-source work.</h2>
             </div>
-            <div class="filter-row" aria-label="Filter projects">
-              <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
-              <button class="filter" type="button" data-filter="risk" aria-pressed="false">Risk</button>
-              <button class="filter" type="button" data-filter="forecasting" aria-pressed="false">Forecasting</button>
-              <button class="filter" type="button" data-filter="applied" aria-pressed="false">AI</button>
+            <div class="section-controls project-controls">
+              <div class="filter-row" role="group" aria-label="Filter projects">
+                <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter" type="button" data-filter="risk" aria-pressed="false">Risk</button>
+                <button class="filter" type="button" data-filter="forecasting" aria-pressed="false">Forecasting</button>
+                <button class="filter" type="button" data-filter="applied" aria-pressed="false">AI</button>
+              </div>
+              <p class="filter-status project-status" aria-live="polite">Showing 5 projects</p>
             </div>
           </div>
 

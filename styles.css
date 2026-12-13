@@ -112,8 +112,11 @@ button, input { font: inherit; }
 
 .experience-section { background: #fff; }
 .experience-list { display: grid; gap: 12px; }
-.experience-card { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s, transform .2s, box-shadow .2s; }
-.experience-card:hover { border-color: #b6d6ce; transform: translateY(-2px); box-shadow: 0 14px 36px rgba(20,52,49,.06); }
+.experience-card { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.experience-card::before { content: ""; position: absolute; inset: 18px auto 18px 0; width: 3px; border-radius: 3px; background: var(--accent); opacity: 0; transform: scaleY(.4); transition: opacity .25s, transform .25s; }
+.experience-card:hover, .experience-card:focus-within { border-color: #b6d6ce; transform: translateY(-3px); box-shadow: 0 16px 38px rgba(20,52,49,.08); }
+.experience-card:hover::before, .experience-card:focus-within::before, .experience-current::before { opacity: 1; transform: scaleY(1); }
+.experience-card.hidden { display: none; }
 .experience-current { border-color: #c5e1d9; background: linear-gradient(110deg, #f1faf7, #fff 70%); }
 .experience-mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px; background: #e5f4ef; color: #167c69; font-family: "Manrope", sans-serif; font-size: 20px; font-weight: 800; }
 .experience-details h3 { margin: 8px 0 0; font-family: "Manrope", sans-serif; font-size: 19px; letter-spacing: -.025em; }
@@ -125,12 +128,20 @@ button, input { font: inherit; }
 .experience-link span { color: var(--accent); margin-left: 5px; }
 
 .work-heading { align-items: end; }
+.section-controls { display: grid; justify-items: end; gap: 8px; }
+.experience-intro { max-width: 350px; margin: 0; color: var(--muted); line-height: 1.7; }
 .filter-row { display: flex; gap: 6px; }
-.filter { border: 1px solid var(--line); background: white; color: var(--muted); border-radius: 999px; height: 38px; padding: 0 14px; cursor: pointer; font-size: 12px; font-weight: 700; }
-.filter.active { color: white; background: var(--ink); border-color: var(--ink); }
+.filter { border: 1px solid var(--line); background: white; color: var(--muted); border-radius: 999px; height: 38px; padding: 0 14px; cursor: pointer; font-size: 12px; font-weight: 700; transition: color .2s, background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.filter:hover { color: var(--ink); border-color: #aab8c3; transform: translateY(-1px); }
+.filter:focus-visible { outline: 3px solid rgba(32,167,143,.28); outline-offset: 3px; }
+.filter.active { color: white; background: var(--ink); border-color: var(--ink); box-shadow: 0 5px 14px rgba(16,24,32,.16); }
+.filter-status { margin: 0; color: #788594; font-size: 11px; font-weight: 700; }
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .project-card { display: grid; grid-template-columns: 44% 56%; min-height: 260px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: white; transition: opacity .25s, transform .25s, box-shadow .25s; }
-.project-card:hover { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(25,52,70,.08); }
+.project-card:hover, .project-card:focus-within { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(25,52,70,.12); }
+.project-art > div { transition: filter .5s cubic-bezier(.2,.7,.2,1); }
+.project-card:hover .project-art > div, .project-card:focus-within .project-art > div { filter: drop-shadow(0 10px 14px rgba(13,36,54,.18)); }
+.project-card:focus-within { outline: 3px solid rgba(32,167,143,.22); outline-offset: 3px; }
 .project-card.hidden { display: none; }
 .project-featured { grid-column: span 2; grid-template-columns: 55% 45%; min-height: 390px; }
 .project-art { min-height: 260px; position: relative; overflow: hidden; display: grid; place-items: center; }
@@ -146,6 +157,8 @@ button, input { font: inherit; }
 .project-featured .project-copy p { font-size: 16px; }
 .project-copy a { margin-top: auto; padding-top: 20px; font-size: 13px; font-weight: 800; }
 .project-copy a span { color: var(--accent); margin-left: 8px; }
+.project-copy a:hover { color: #167c69; }
+.project-copy a:focus-visible, .experience-link:focus-visible { outline: 3px solid rgba(32,167,143,.35); outline-offset: 4px; border-radius: 3px; }
 .art-risk { background: linear-gradient(145deg,#e8f5f1,#bddbd4); }
 .score-orbit { width: 230px; height: 230px; border: 1px solid rgba(25,92,79,.18); border-radius: 50%; display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 26px rgba(255,255,255,.2), 0 0 0 34px rgba(255,255,255,.15); }
 .score-orbit::after { content:""; width: 18px; height: 18px; border-radius:50%; background:var(--accent); position:absolute; right:22px; top:55px; box-shadow:0 0 0 8px rgba(32,167,143,.12); }
@@ -245,11 +258,15 @@ button, input { font: inherit; }
   .about-copy { padding-top:12px }
   .section-heading { display:block }
   .section-heading > p { margin-top:18px }
+  .section-controls { justify-items:start; margin-top:22px }
+  .filter-row { max-width:100%; overflow-x:auto; padding:2px 2px 6px }
+  .filter { flex:0 0 auto }
+  .filter-status { margin-top:0 }
   .expertise-grid { grid-template-columns:1fr }
   .expertise-card { min-height:310px }
   .experience-card { grid-template-columns:48px minmax(0, 1fr); gap:15px; padding:20px; }
   .experience-link { grid-column:2; justify-self:start; }
-  .filter-row { margin-top:24px;overflow-x:auto }
+  .project-controls { margin-top:24px }
   .project-card,.project-featured { display:block;min-height:0 }
   .project-art,.project-featured .project-art { min-height:240px }
   .project-copy,.project-featured .project-copy { min-height:235px;padding:28px 24px }
@@ -270,4 +287,5 @@ button, input { font: inherit; }
   .has-intersection-observer [data-reveal] { opacity: 1; transform: none; }
   .expertise-card:hover, .expertise-card:focus-within { transform: none; }
   .expertise-card:hover .tag-row span, .expertise-card:focus-within .tag-row span { transform: none; }
+  .experience-card:hover, .experience-card:focus-within, .project-card:hover, .project-card:focus-within { transform: none; }
 }

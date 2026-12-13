@@ -14,12 +14,13 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-const filters = document.querySelectorAll(".filter");
+const filters = document.querySelectorAll("[data-filter]");
 const projects = document.querySelectorAll(".project-card");
+const projectStatus = document.querySelector(".project-status");
 
 filters.forEach((filter) => {
   filter.addEventListener("click", () => {
-    filters.forEach((item) => {
+    document.querySelectorAll("[data-filter]").forEach((item) => {
       item.classList.remove("active");
       item.setAttribute("aria-pressed", "false");
     });
@@ -33,6 +34,33 @@ filters.forEach((filter) => {
         category !== "all" && project.dataset.category !== category
       );
     });
+    const visibleCount = [...projects].filter((project) => !project.classList.contains("hidden")).length;
+    projectStatus.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
+  });
+});
+
+const experienceFilters = document.querySelectorAll("[data-experience-filter]");
+const experienceCards = document.querySelectorAll(".experience-card");
+const experienceStatus = document.querySelector(".experience-status");
+
+experienceFilters.forEach((filter) => {
+  filter.addEventListener("click", () => {
+    experienceFilters.forEach((item) => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+    });
+    filter.classList.add("active");
+    filter.setAttribute("aria-pressed", "true");
+    const category = filter.dataset.experienceFilter;
+
+    experienceCards.forEach((card) => {
+      card.classList.toggle(
+        "hidden",
+        category !== "all" && card.dataset.experienceCategory !== category
+      );
+    });
+    const visibleCount = [...experienceCards].filter((card) => !card.classList.contains("hidden")).length;
+    experienceStatus.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "role" : "roles"}`;
   });
 });
 
